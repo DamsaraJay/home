@@ -403,6 +403,21 @@ main {
   border-radius: 3px;
 }
 
+.project-video {
+  display: block;
+}
+
+.project-video figcaption {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.project-source-links {
+  margin-top: 24px;
+}
+
 .media-grid {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));

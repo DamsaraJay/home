@@ -34,6 +34,7 @@
           <summary>Projects</summary>
           <nav aria-label="Project index">
             <ol>
+              <li><a href="#jetson-carla-hil">Hardware-in-the-Loop MPC with Jetson Orin Nano and CARLA</a></li>
               <li><a href="#helicopter-refueling">Autonomous Helicopter Aerial Refueling</a></li>
               <li><a href="#quadrotor-autolanding">Development of a Quadrotor for autolanding</a></li>
               <li><a href="#autonomous-cars">MPC-based Trajectory Tracking for Autonomous Cars</a></li>
@@ -46,7 +47,30 @@
           </nav>
         </details>
         <div class="project-articles">
-          <article class="project" id="helicopter-refueling" data-number="01" aria-labelledby="helicopter-refueling-title">
+          <article class="project" id="jetson-carla-hil" data-number="01" aria-labelledby="jetson-carla-hil-title">
+            <h2 id="jetson-carla-hil-title">Hardware-in-the-Loop MPC with Jetson Orin Nano and CARLA</h2>
+            <p>I developed a <strong>hardware-in-the-loop (HIL)</strong> setup for autonomous vehicle trajectory tracking, with a <strong>Model Predictive Controller (MPC)</strong> running on an <strong>NVIDIA Jetson Orin Nano</strong> and the vehicle simulated in <strong>CARLA</strong> on a separate PC. This setup connects an embedded controller to a simulated vehicle, allowing me to test the complete feedback loop with computation and network communication in the loop.</p>
+            <p>At each update, the PC sends the vehicle's position, heading, speed, previously applied inputs, and reference trajectory to the Jetson over <strong>UDP</strong>. The Jetson linearizes a kinematic bicycle model and solves a constrained quadratic program using <strong>C++</strong>, <strong>Eigen</strong>, and <strong>qpOASES</strong>. It returns the first optimized steering and acceleration commands, which the PC converts into CARLA steering, throttle, and brake inputs before advancing the simulation.</p>
+            <figure class="project-media project-video">
+              <video controls playsinline preload="metadata" aria-label="Jetson Orin Nano and CARLA hardware-in-the-loop MPC demonstration" aria-describedby="jetson-carla-video-caption">
+                <source src="Carla_sim_edited.mp4" type="video/mp4" />
+                Your browser does not support embedded video. <a href="Carla_sim_edited.mp4">Watch the HIL simulation video</a>.
+              </video>
+              <figcaption id="jetson-carla-video-caption">HIL demonstration: the Jetson Orin Nano computes the control commands for the vehicle running in CARLA.</figcaption>
+            </figure>
+            <section class="highlights">
+              <h3>Highlights</h3>
+              <ul>
+                <li>Configured a <strong>20 Hz control loop</strong> with a 50 ms simulation step and a <strong>50-step prediction horizon</strong>, giving the MPC 2.5 seconds of look-ahead.</li>
+                <li>Generated smooth reference trajectories from CARLA road waypoints using cubic splines, with position, heading, and speed targets.</li>
+                <li>Enforced steering and acceleration bounds and limits on input changes; reused the previous QP solution through qpOASES hot-starting.</li>
+                <li>Implemented message validation, stale-reply rejection, and a 40 ms reply budget, with the last command held on a missed reply and a braking fallback after repeated misses.</li>
+              </ul>
+            </section>
+            <p class="project-source-links">Source code: <a href="https://github.com/DamsaraJay/MPC_Jetson_Nano" target="_blank" rel="noopener noreferrer">Jetson MPC controller</a> &middot; <a href="https://github.com/DamsaraJay/MPC_for_Carla" target="_blank" rel="noopener noreferrer">CARLA simulation and HIL interface</a></p>
+          </article>
+
+          <article class="project" id="helicopter-refueling" data-number="02" aria-labelledby="helicopter-refueling-title">
             <h2 id="helicopter-refueling-title">Autonomous Helicopter Aerial Refueling</h2>
             <p> I developed the first <strong> autonomous control method for helicopter aerial refueling </strong>. The probe attached to the helicopter needs to dock on the drogue to accomplish successful aerial refueling. </p>
             <figure class="project-media"><img src="HAAR_schematic.png" alt="Helicopter Project" loading="lazy" decoding="async" width="661" height="348" /></figure>
@@ -69,7 +93,7 @@
             </section>
           </article>
 
-          <article class="project" id="quadrotor-autolanding" data-number="02" aria-labelledby="quadrotor-autolanding-title">
+          <article class="project" id="quadrotor-autolanding" data-number="03" aria-labelledby="quadrotor-autolanding-title">
             <h2 id="quadrotor-autolanding-title">Development of a Quadrotor for autolanding</h2>
             <div class="project-overview">
               <div>
@@ -90,7 +114,7 @@
             <figure class="project-media"><img src="QRBP.gif" alt="Helicopter Project" loading="lazy" decoding="async" width="800" height="450" /></figure>
           </article>
 
-          <article class="project" id="autonomous-cars" data-number="03" aria-labelledby="autonomous-cars-title">
+          <article class="project" id="autonomous-cars" data-number="04" aria-labelledby="autonomous-cars-title">
             <h2 id="autonomous-cars-title">MPC-based Trajectory Tracking for Autonomous Cars</h2>
             <p> Developed a nonlinear <strong>Model Predictive Controller</strong> for high-performance trajectory tracking of an autonomous race car in the <strong>BeamNG</strong> simulation environment. The vehicle is represented by a nonlinear bicycle model with <strong>Fiala</strong> tire dynamics, while the engine torque and its inverse (throttle) map are learned from simulation data using neural networks. The MPC is formulated in the <strong>Frenet frame</strong> over a spatial horizon and solved with <strong>CasADi/IPOPT</strong> on a millisecond time scale, tracking time-optimal race lines under both mild and aggressive driving profiles. </p>
             <section class="highlights">
@@ -108,7 +132,7 @@
             </div>
           </article>
 
-          <article class="project" id="unstructured-navigation" data-number="04" aria-labelledby="unstructured-navigation-title">
+          <article class="project" id="unstructured-navigation" data-number="05" aria-labelledby="unstructured-navigation-title">
             <h2 id="unstructured-navigation-title">Developing a framework for navigation in an unstructured environment</h2>
             <figure class="project-media"><img src="Nav1.png" alt="nav1" loading="lazy" decoding="async" width="816" height="467" /></figure>
             <p> Currently developing an ML-driven framework to generate a feasible path to navigate in unstructured environments (such as forests). Only using the camera feed, the system is able to identify obstacles and avoid them while navigating through the environment. </p>
@@ -124,7 +148,7 @@
             <figure class="project-media"><img src="Nav2.png" alt="Estimating 2D occupancy using raw camera images" loading="lazy" decoding="async" width="796" height="208" /></figure>
           </article>
 
-          <article class="project" id="interactive-optimization" data-number="05" aria-labelledby="interactive-optimization-title">
+          <article class="project" id="interactive-optimization" data-number="06" aria-labelledby="interactive-optimization-title">
             <h2 id="interactive-optimization-title">Interactive Optimization for Human-in-the-Loop Control</h2>
             <p> Interactive optimization combines the power of algorithms with human insight. Most past work either asks users the same type of question over and over or requires them to tweak the model manually—both limiting how much useful knowledge gets included and often needing expert-level skills. To fix this, we created a new framework that lets users answer different types of questions, which we then use to build a smarter, more accurate optimization model (SM-MILP). The algorithm is shown below. </p>
             <figure class="project-media"><img src="OveralMethod.png" alt="Docking Demo" loading="lazy" decoding="async" width="3770" height="1532" /></figure>
@@ -133,7 +157,7 @@
             <p>As shown in the above figure, this interactive optimization method allows us to reach the ground truth within a finite number of human interactions.</p>
           </article>
 
-          <article class="project" id="synchronized-motion" data-number="06" aria-labelledby="synchronized-motion-title">
+          <article class="project" id="synchronized-motion" data-number="07" aria-labelledby="synchronized-motion-title">
             <h2 id="synchronized-motion-title">Controlling a Moving Bed with Synchronized 2D Motion</h2>
             <div class="project-overview">
               <div>
@@ -143,7 +167,7 @@
             </div>
           </article>
 
-          <article class="project" id="cooperative-robots" data-number="07" aria-labelledby="cooperative-robots-title">
+          <article class="project" id="cooperative-robots" data-number="08" aria-labelledby="cooperative-robots-title">
             <h2 id="cooperative-robots-title">Mobile Robots for Cooperative Object Handling</h2>
             <p> Design and developed a team of mobile robot that can carry a long rigid beam in a cluttered environment collaboratively using leader-follower architecture. The control algorithm only utilized the position and velocity of the robots to maintain the cooperative behaviour. </p>
             <section class="highlights">
@@ -158,7 +182,7 @@
             <figure class="project-media"><video controls preload="metadata"> <source src="CooperativeRobots.webm" type="video/webm"> Your browser does not support the video tag. </video></figure>
           </article>
 
-          <article class="project" id="formula-sae" data-number="08" aria-labelledby="formula-sae-title">
+          <article class="project" id="formula-sae" data-number="09" aria-labelledby="formula-sae-title">
             <h2 id="formula-sae-title">Formula SAE 2018 - United Kingdom</h2>
             <p> Formula SAE is an educational motorsport competition. We participated in the 2018 competition held at Silverstone, UK, representing my home country Sri Lanka. We ranked <strong>33rd</strong> out of 120 teams from around the world and <strong>2nd</strong> in the Asian region. </p>
             <div class="media-grid">
